@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gerador de CPF: Gerar CPF Válido com ou sem Pontuação</title>
+<meta name="description" content="Gere CPF válido com ou sem pontuação e por estado. Grátis, para testes e desenvolvimento.">
+<style>
+body{font:17px/1.6 system-ui,sans-serif;max-width:760px;margin:auto;padding:20px;color:#14211b}
+.tool{border:2px solid #14211b;padding:20px;margin:20px 0}
+#out{font:700 2rem ui-monospace,monospace;word-break:break-all;min-height:1.3em}
+button{font:inherit;font-weight:700;background:#f2c230;border:2px solid #14211b;padding:8px 16px;cursor:pointer;margin:6px 6px 0 0}
+select{font:inherit;padding:6px}
+</style>
+</head>
+<body>
+<h1>Gerador de CPF</h1>
+<p>Gere um CPF válido para testes e desenvolvimento.</p>
+<div class="tool">
+  <p id="out"></p>
+  <label><input type="checkbox" id="punct" checked> Com pontuação</label>
+  <label>Estado <select id="uf"></select></label>
+  <div><button id="gen">Gerar CPF</button><button id="copy">Copiar</button></div>
+</div>
+<p><strong>Aviso:</strong> os CPFs gerados são fictícios e servem apenas para testes e desenvolvimento. Não use para fins ilegais.</p>
+<script>
+function dv(a){var s=0,n=a.length+1;for(var i=0;i<a.length;i++)s+=a[i]*(n-i);var r=(s*10)%11;return r===10?0:r}
+function gen(reg){var a=[];for(var i=0;i<9;i++)a.push(Math.floor(Math.random()*10));if(reg!=="")a[8]=+reg;if(a.every(function(x){return x===a[0]}))return gen(reg);a.push(dv(a));a.push(dv(a));return a.join("")}
+function fmt(c){return c.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,"$1.$2.$3-$4")}
+var out=document.getElementById("out"),uf=document.getElementById("uf"),pt=document.getElementById("punct");
+uf.innerHTML='<option value="">Qualquer estado</option>';
+"RS0 DF1 GO1 MS1 MT1 TO1 AC2 AM2 AP2 PA2 RO2 RR2 CE3 MA3 PI3 AL4 PB4 PE4 RN4 BA5 SE5 MG6 ES7 RJ7 SP8 PR9 SC9".split(" ").forEach(function(x){uf.innerHTML+='<option value="'+x[2]+'">'+x.slice(0,2)+"</option>"});
+
+function run(){var c=gen(uf.value);out.textContent=pt.checked?fmt(c):c}
+document.getElementById("gen").onclick=run;uf.onchange=run;pt.onchange=run;
+document.getElementById("copy").onclick=function(){navigator.clipboard.writeText(out.textContent)};
+run();
+</script>
+</body>
+</html>
